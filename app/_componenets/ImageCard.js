@@ -1,7 +1,7 @@
 import Image from "next/image";
 import styles from "./ImageCard.module.css";
 
-export default function ImageCard({ src, alt, title }) {
+export default function ImageCard({ src, alt, title, loading = "eager" }) {
   return (
     <div className={styles.card}>
       <div className={styles.imageWrapper}>
@@ -11,7 +11,7 @@ export default function ImageCard({ src, alt, title }) {
           width={300}
           height={300}
           className={styles.image}
-          loading="eager"
+          loading={loading}
         />
       </div>
 

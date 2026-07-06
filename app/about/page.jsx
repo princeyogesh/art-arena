@@ -1,145 +1,120 @@
-"use client";
-
-import React from "react";
-import { motion } from "framer-motion";
+export const metadata = {
+  title: "About the Artist",
+  description:
+    "Learn about Bhalchandra Mandke, an artist specializing in abstract, acrylic, and oil paintings on canvas.",
+  alternates: { canonical: "/about" },
+};
 
 const about = () => {
   return (
-    <main className="bg-gradient-to-b from-gray-50 to-white min-h-screen text-gray-800">
-
-      {/* HERO */}
-      <section className="flex items-center justify-center text-center py-24 px-6 bg-black text-white">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-wide">
-            About the Artist
+    <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white text-gray-800">
+      <section className="bg-black px-6 py-24 text-center text-white">
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-4 text-sm uppercase tracking-[0.3em] text-gray-400">
+            Artist Profile
+          </p>
+          <h1 className="text-4xl font-bold tracking-wide md:text-6xl">
+            About Bhalchandra Mandke | Abstract Artist in Acrylic & Oil
           </h1>
-          <p className="mt-4 text-gray-300 text-lg">
-            A journey of imagination, emotion, and artistic exploration.
+          <p className="mt-4 text-lg text-gray-300">
+            An experienced painter creating expressive abstract, acrylic, and oil
+            paintings on canvas for collectors, interior design, and commissions.
           </p>
         </div>
       </section>
 
-      {/* INTRO */}
-      <section className="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
-
-        <div className="rounded-2xl overflow-hidden shadow-xl">
+      <section className="mx-auto grid max-w-5xl gap-10 px-6 py-16 md:grid-cols-2 md:items-center">
+        <div className="overflow-hidden rounded-2xl shadow-xl">
           <img
             src="/bhalchandra-mandke.jpg"
-            alt="Artist"
-            className="w-full h-full object-cover"
+            alt="Abstract acrylic painting on canvas by the artist"
+            className="h-full w-full object-cover"
           />
         </div>
 
         <div>
-          <h2 className="text-3xl font-bold mb-4">
-            A Life in Art
-          </h2>
-
-          <p className="text-gray-600 leading-relaxed">
-            Rooted in nature and human emotion, my work explores the dialogue
-            between observation and imagination through color and form.
+          <h2 className="mb-4 text-3xl font-bold">A Life in Art</h2>
+          <p className="leading-relaxed text-gray-600">
+            Rooted in colour, texture, and emotion, the work explores the dialogue
+            between observation and imagination. Each painting is shaped through
+            abstract forms and layered surfaces that invite viewers into a deeper,
+            more reflective experience.
           </p>
         </div>
       </section>
 
-      {/* PREMIUM TIMELINE (MINIMAL) */}
-      <section className="max-w-4xl mx-auto px-6 pb-10">
-
-        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10">
-
-          <h2 className="text-2xl font-bold mb-8 text-center">
-            Journey
-          </h2>
+      <section className="mx-auto max-w-4xl px-6 pb-10">
+        <div className="rounded-2xl bg-white p-8 shadow-xl md:p-10">
+          <h2 className="mb-8 text-center text-2xl font-bold">Journey</h2>
 
           <div className="space-y-6">
-
             {[
-              { year: "1975", text: "Fine Art education completed in Pune" },
+              { year: "1975", text: "Fine art education completed in Pune" },
               { year: "1976–2006", text: "Professor at Abhinav Kala Mahavidyalaya" },
               { year: "2000s", text: "Active exhibitions across India" },
-              { year: "Post 2006", text: "Full-time independent artist" }
+              { year: "Post 2006", text: "Full-time independent artist" },
             ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                className="flex items-start gap-4"
-              >
-                <div className="w-2 h-2 mt-2 rounded-full bg-black"></div>
+              <div key={i} className="flex items-start gap-4">
+                <div className="mt-2 h-2 w-2 rounded-full bg-black"></div>
                 <div>
                   <h3 className="font-semibold">{item.year}</h3>
-                  <p className="text-gray-600 text-sm">{item.text}</p>
+                  <p className="text-sm text-gray-600">{item.text}</p>
                 </div>
-              </motion.div>
+              </div>
             ))}
-
           </div>
         </div>
       </section>
 
-      {/* PREMIUM PROFILE CARDS */}
-      <section className="max-w-5xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-4">
-
+      <section className="mx-auto grid max-w-5xl gap-4 px-6 pb-16 md:grid-cols-2">
         {[
           {
             title: "Education",
-            desc: "G.D. Art from Abhinav Kala Mahavidyalay, Pune (1975)"
+            desc: "G.D. Art from Abhinav Kala Mahavidyalay, Pune (1975)",
           },
           {
             title: "Solo Exhibitions",
-            desc: "Jehangir Art Gallery, Art Hut Pune, Malaka Spice & more"
+            desc: "Jehangir Art Gallery, Art Hut Pune, Malaka Spice & more",
           },
           {
             title: "Awards",
-            desc: "Chitari Academy Award (2003), All India Art Exhibition (1995)"
+            desc: "Chitari Academy Award (2003), All India Art Exhibition (1995)",
           },
           {
             title: "Collections",
-            desc: "NGMA Delhi, Lalit Kala Akademi, private collectors worldwide"
-          }
+            desc: "NGMA Delhi, Lalit Kala Akademi, and private collectors worldwide",
+          },
         ].map((item, i) => (
-          <motion.div
+          <div
             key={i}
-            whileHover={{ scale: 1.02 }}
-            className="bg-gray-50 border border-gray-100 rounded-xl p-6 shadow-sm"
+            className="rounded-xl border border-gray-100 bg-gray-50 p-6 shadow-sm transition hover:scale-[1.01]"
           >
-            <h3 className="font-bold mb-2">{item.title}</h3>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              {item.desc}
-            </p>
-          </motion.div>
+            <h3 className="mb-2 font-bold">{item.title}</h3>
+            <p className="text-sm leading-relaxed text-gray-600">{item.desc}</p>
+          </div>
         ))}
-
       </section>
 
-      {/* ARTIST STATEMENT */}
-      <section className="max-w-3xl mx-auto px-6 pb-20 text-center">
-
-        <p className="text-gray-700 leading-relaxed text-lg">
-          My paintings are an exploration of nature’s rhythm, emotional depth,
-          and the invisible connection between thought and form.
+      <section className="mx-auto max-w-3xl px-6 pb-20 text-center">
+        <p className="text-lg leading-relaxed text-gray-700">
+          Each work is an exploration of nature’s rhythm, emotional depth, and the
+          invisible connection between thought and form, crafted for modern spaces
+          and meaningful storytelling.
         </p>
-
       </section>
 
-      {/* CTA */}
-      <section className="bg-black text-white py-32 text-center px-6">
-        <h2 className="text-3xl font-bold mb-4">
-          Let’s Create Something Meaningful
-        </h2>
-        <p className="text-gray-300 mb-6">
-          Interested in collaboration or artwork inquiries?
+      <section className="bg-black px-6 py-32 text-center text-white">
+        <h2 className="mb-4 text-3xl font-bold">Let’s Create Something Meaningful</h2>
+        <p className="mb-6 text-gray-300">
+          Interested in collaboration, commissions, or artwork inquiries?
         </p>
         <a
           href="/contact"
-          className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:scale-105 transition"
+          className="rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:scale-105"
         >
-          Contact Me
+          Contact the Artist
         </a>
       </section>
-
     </main>
   );
 };
