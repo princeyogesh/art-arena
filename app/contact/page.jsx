@@ -1,5 +1,12 @@
+"use client";
+
 import React from "react";
-import { FaInstagram, FaFacebookF, FaTwitter, FaWhatsapp, FaEnvelope, FaPhone } from "react-icons/fa";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaTwitter,
+  FaEnvelope
+} from "react-icons/fa";
 
 const contact = () => {
   return (
@@ -13,49 +20,44 @@ const contact = () => {
         </p>
       </section>
 
-      {/* Contact Section */}
+      {/* contact Section */}
       <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
 
-        {/* Contact Form */}
-        <div className="bg-white shadow-xl rounded-2xl p-8">
-          <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
+        {/* LEFT: contact CTA */}
+        <div className="bg-white shadow-xl rounded-2xl p-8 flex flex-col justify-center">
 
-          <form className="space-y-4">
+          <h2 className="text-2xl font-bold mb-4">Let’s Connect</h2>
 
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"
-            />
+          <p className="text-gray-600 mb-6">
+            Choose the best way to reach out. I usually respond within 24 hours.
+          </p>
 
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"
-            />
+          <div className="space-y-4">
 
-            <input
-              type="text"
-              placeholder="Subject"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"
-            />
-
-            <textarea
-              rows="5"
-              placeholder="Your Message"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-black"
-            ></textarea>
-
-            <button
-              type="submit"
-              className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition"
+            {/* Email */}
+            <a
+              href="mailto:madke802@gmail.com"
+              className="flex items-center gap-3 w-full border border-gray-200 px-4 py-3 rounded-lg hover:bg-gray-50 transition"
             >
-              Send Message
-            </button>
-          </form>
+              <FaEnvelope /> Send an Email
+            </a>
+
+            {/* Booking / Inquiry */}
+            <a
+              href="#"
+              className="w-full bg-black text-white px-4 py-3 rounded-lg text-center hover:bg-gray-800 transition"
+            >
+              Request a Collaboration / Booking
+            </a>
+
+          </div>
+
+          <p className="text-xs text-gray-400 mt-6">
+            No spam, no unnecessary calls — just meaningful conversations.
+          </p>
         </div>
 
-        {/* Contact Info */}
+        {/* RIGHT: Info + Social */}
         <div className="space-y-8">
 
           {/* Info Card */}
@@ -66,10 +68,6 @@ const contact = () => {
 
               <p className="flex items-center gap-3">
                 <FaEnvelope /> madke802@gmail.com
-              </p>
-
-              <p className="flex items-center gap-3">
-                <FaPhone /> +91 98765 43210
               </p>
 
               <p>
@@ -106,17 +104,10 @@ const contact = () => {
                 <FaTwitter />
               </a>
 
-              <a
-                href="https://wa.me/911234567890"
-                className="p-3 bg-green-500 text-white rounded-full hover:scale-110 transition"
-              >
-                <FaWhatsapp />
-              </a>
-
             </div>
 
             <p className="text-gray-500 mt-4 text-sm">
-              Feel free to reach out for collaborations, exhibitions, or artwork inquiries.
+              Open for collaborations, exhibitions, commissions, and creative projects.
             </p>
           </div>
 

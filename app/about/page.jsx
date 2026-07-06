@@ -1,105 +1,142 @@
+"use client";
+
 import React from "react";
+import { motion } from "framer-motion";
 
 const about = () => {
   return (
     <main className="bg-gradient-to-b from-gray-50 to-white min-h-screen text-gray-800">
 
-      {/* Hero Section */}
-      <section className="relative flex items-center justify-center text-center py-24 px-6 bg-black text-white">
+      {/* HERO */}
+      <section className="flex items-center justify-center text-center py-24 px-6 bg-black text-white">
         <div className="max-w-3xl">
           <h1 className="text-4xl md:text-6xl font-bold tracking-wide">
             About the Artist
           </h1>
           <p className="mt-4 text-gray-300 text-lg">
-            A journey of imagination, emotion, and creative expression through art.
+            A journey of imagination, emotion, and artistic exploration.
           </p>
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+      {/* INTRO */}
+      <section className="max-w-5xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
 
-        {/* Image */}
         <div className="rounded-2xl overflow-hidden shadow-xl">
           <img
-            src="/artist.jpg"
-            alt="Artist Portrait"
-            className="w-full h-full object-cover hover:scale-105 transition duration-500"
+            src="/bhalchandra-mandke.jpg"
+            alt="Artist"
+            className="w-full h-full object-cover"
           />
         </div>
 
-        {/* Text */}
         <div>
           <h2 className="text-3xl font-bold mb-4">
-            Welcome to My Art World
+            A Life in Art
           </h2>
-          <p className="text-gray-600 leading-relaxed mb-4">
-            I am a passionate visual artist dedicated to capturing emotions,
-            stories, and moments through colors and textures. My work blends
-            contemporary imagination with traditional techniques.
-          </p>
+
           <p className="text-gray-600 leading-relaxed">
-            Each piece in my gallery reflects a part of my journey—exploring
-            identity, culture, nature, and human connection.
+            Rooted in nature and human emotion, my work explores the dialogue
+            between observation and imagination through color and form.
           </p>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="bg-gray-900 text-white py-16">
-        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 text-center gap-8">
+      {/* PREMIUM TIMELINE (MINIMAL) */}
+      <section className="max-w-4xl mx-auto px-6 pb-10">
 
-          <div>
-            <h3 className="text-4xl font-bold">10+</h3>
-            <p className="text-gray-300 mt-2">Years Experience</p>
+        <div className="bg-white rounded-2xl shadow-xl p-8 md:p-10">
+
+          <h2 className="text-2xl font-bold mb-8 text-center">
+            Journey
+          </h2>
+
+          <div className="space-y-6">
+
+            {[
+              { year: "1975", text: "Fine Art education completed in Pune" },
+              { year: "1976–2006", text: "Professor at Abhinav Kala Mahavidyalaya" },
+              { year: "2000s", text: "Active exhibitions across India" },
+              { year: "Post 2006", text: "Full-time independent artist" }
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+                className="flex items-start gap-4"
+              >
+                <div className="w-2 h-2 mt-2 rounded-full bg-black"></div>
+                <div>
+                  <h3 className="font-semibold">{item.year}</h3>
+                  <p className="text-gray-600 text-sm">{item.text}</p>
+                </div>
+              </motion.div>
+            ))}
+
           </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">200+</h3>
-            <p className="text-gray-300 mt-2">Artworks Created</p>
-          </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">50+</h3>
-            <p className="text-gray-300 mt-2">Exhibitions</p>
-          </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">100+</h3>
-            <p className="text-gray-300 mt-2">Happy Collectors</p>
-          </div>
-
         </div>
       </section>
 
-      {/* Vision Section */}
-      <section className="max-w-6xl mx-auto px-6 py-20 text-center">
-        <h2 className="text-3xl font-bold mb-6">My Vision</h2>
-        <p className="text-gray-600 max-w-3xl mx-auto leading-relaxed">
-          My vision is to create art that speaks beyond words—evoking emotion,
-          inspiring thought, and connecting people across cultures. Every brushstroke
-          is a dialogue between imagination and reality.
-        </p>
+      {/* PREMIUM PROFILE CARDS */}
+      <section className="max-w-5xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-4">
+
+        {[
+          {
+            title: "Education",
+            desc: "G.D. Art from Abhinav Kala Mahavidyalay, Pune (1975)"
+          },
+          {
+            title: "Solo Exhibitions",
+            desc: "Jehangir Art Gallery, Art Hut Pune, Malaka Spice & more"
+          },
+          {
+            title: "Awards",
+            desc: "Chitari Academy Award (2003), All India Art Exhibition (1995)"
+          },
+          {
+            title: "Collections",
+            desc: "NGMA Delhi, Lalit Kala Akademi, private collectors worldwide"
+          }
+        ].map((item, i) => (
+          <motion.div
+            key={i}
+            whileHover={{ scale: 1.02 }}
+            className="bg-gray-50 border border-gray-100 rounded-xl p-6 shadow-sm"
+          >
+            <h3 className="font-bold mb-2">{item.title}</h3>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {item.desc}
+            </p>
+          </motion.div>
+        ))}
+
       </section>
 
-      {/* Call to Action */}
-      <section className="bg-black text-white py-40 text-center px-6">
+      {/* ARTIST STATEMENT */}
+      <section className="max-w-3xl mx-auto px-6 pb-20 text-center">
+
+        <p className="text-gray-700 leading-relaxed text-lg">
+          My paintings are an exploration of nature’s rhythm, emotional depth,
+          and the invisible connection between thought and form.
+        </p>
+
+      </section>
+
+      {/* CTA */}
+      <section className="bg-black text-white py-32 text-center px-6">
         <h2 className="text-3xl font-bold mb-4">
           Let’s Create Something Meaningful
         </h2>
         <p className="text-gray-300 mb-6">
-          Interested in collaboration or purchasing artwork?
+          Interested in collaboration or artwork inquiries?
         </p>
         <a
           href="/contact"
-          className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition"
+          className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:scale-105 transition"
         >
           Contact Me
-        </a>
-        <a>
-
-
-
         </a>
       </section>
 
