@@ -1,6 +1,7 @@
 import React from "react";
 import Gallery from "./_componenets/Gallery";
 import myimages from "@/data/gallery.json";
+import Link from "next/link";
 
 const page = () => {
   return (
@@ -20,18 +21,18 @@ const page = () => {
               original works with depth and character.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a
+              <Link
                 href="/about"
                 className="rounded-full bg-white px-6 py-3 font-semibold text-black transition hover:scale-105"
               >
                 About the Artist
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/contact"
                 className="rounded-full border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
               >
                 Book a Commission
-              </a>
+              </Link>
             </div>
           </div>
 
